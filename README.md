@@ -48,3 +48,17 @@ Use Node.js 24 LTS. Os testes de integração verificam as rotas Express com Sup
 O workflow `.github/workflows/publish-image.yml` roda os testes e publica a imagem no GHCR quando uma tag `vX.Y.Z` é enviada. A versão da tag precisa corresponder ao `package.json`.
 
 Imagem: `ghcr.io/erickgustavo2025/apidatahora`. A versão `1.0.0` permanece disponível; a `1.1.0` acrescenta `/versao` e o campo `versao` em `/`, preservando as rotas anteriores. O aumento de MINOR representa uma funcionalidade compatível com a API existente. `latest` acompanha a publicação mais recente; para implantação e rollback, use uma versão explícita.
+
+## Kubernetes local
+
+Com Docker, kind e kubectl instalados:
+
+```bash
+bash scripts/kubernetes.sh up
+```
+
+Abra **http://localhost:13000/horario**. O Deployment inicia com duas réplicas da imagem pública `1.0.0`, para demonstrar a atualização para `1.1.0` e o rollback. Os arquivos são `k8s/deployment.yaml`, `k8s/service.yaml` e `infra/kind.yaml`.
+
+O [roteiro das atividades de Kubernetes](docs/ATIVIDADES-KUBERNETES.md) explica os comandos de implantação, escalonamento, recuperação automática, atualização e rollback.
+
+O workflow `.github/workflows/ci.yml` executa testes, auditoria e build em pushes para `main`/`develop` e em pull requests. Depois inicia um cluster kind temporário e valida os dois Pods e as rotas HTTP pelo Service. A implantação no notebook é feita pelo roteiro ou pelo script local.
