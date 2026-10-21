@@ -1,5 +1,7 @@
 const request = require("supertest");
 const app = require("../src/app");
+const { version } = require("../package.json");
+const { hostname } = require("node:os");
 
 describe("API Relógio de Recife", () => {
   test("GET / apresenta a API", async () => {
@@ -7,6 +9,14 @@ describe("API Relógio de Recife", () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.body.projeto).toBe("Relógio de Recife");
+    expect(response.body.versao).toBe(version);
+    expect(response.headers["x-powered-by"]).toBeUndefined();
+  });
+
+  test("GET /versao identifica a versão e a instância da aplicação", async () => {
+    const response = await request(app).get("/versao");
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toEqual({ versao: version, instancia: hostname() });
   });
 
   test("GET /horario retorna o horário de Recife", async () => {

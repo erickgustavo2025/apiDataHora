@@ -1,6 +1,6 @@
 {
   "name": "api-relogio-recife",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "API Node.js para consulta da data e hora local de Recife.",
   "main": "src/server.js",
   "scripts": {
