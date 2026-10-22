@@ -1,0 +1,16 @@
+1.1.0: Pulling from erickgustavo2025/apidatahora
+84694a535664: Pulling fs layer
+c82133ff4f35: Pulling fs layer
+f9d6de3f2481: Pulling fs layer
+6fe093ae1bb4: Pulling fs layer
+84694a535664: Download complete
+c82133ff4f35: Download complete
+c82133ff4f35: Pull complete
+84694a535664: Pull complete
+f9d6de3f2481: Download complete
+6fe093ae1bb4: Download complete
+f9d6de3f2481: Pull complete
+6fe093ae1bb4: Pull complete
+Digest: sha256:9a95068abe715d87ef3983a4c2cfd32d56866d469008d6b8d6fe16c8425d0401
+Status: Downloaded newer image for ghcr.io/erickgustavo2025/apidatahora:1.1.0
+ghcr.io/erickgustavo2025/apidatahora:1.1.0

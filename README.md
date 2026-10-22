@@ -61,4 +61,12 @@ Abra **http://localhost:13000/horario**. O Deployment inicia com duas réplicas 
 
 O [roteiro das atividades de Kubernetes](docs/ATIVIDADES-KUBERNETES.md) explica os comandos de implantação, escalonamento, recuperação automática, atualização e rollback.
 
+Para repetir a demonstração completa depois de subir o cluster:
+
+```bash
+bash scripts/kubernetes.sh demo
+```
+
+O script grava as saídas reais em `docs/evidencias/` e termina com duas réplicas de `1.0.0`, após comprovar o rollback. Consulte o [registro de execução](docs/EVIDENCIAS-KUBERNETES.md).
+
 O workflow `.github/workflows/ci.yml` executa testes, auditoria e build em pushes para `main`/`develop` e em pull requests. Depois inicia um cluster kind temporário e valida os dois Pods e as rotas HTTP pelo Service. A implantação no notebook é feita pelo roteiro ou pelo script local.

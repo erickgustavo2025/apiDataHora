@@ -18,11 +18,14 @@ case "${1:-up}" in
   status)
     k -n api-data-hora get deployment,pods,service
     ;;
+  demo)
+    bash scripts/demonstrar-kubernetes.sh
+    ;;
   down)
     kind delete cluster --name api-data-hora
     ;;
   *)
-    echo 'Uso: bash scripts/kubernetes.sh [up|status|down]' >&2
+    echo 'Uso: bash scripts/kubernetes.sh [up|status|demo|down]' >&2
     exit 2
     ;;
 esac

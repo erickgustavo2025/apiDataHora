@@ -148,6 +148,14 @@ A auditoria completa ainda identifica um aviso moderado transitivo em ferramenta
 
 O repositório deve conter código, Dockerfile, workflows, Deployment e Service. Registre os dois Pods iniciais, quatro réplicas, retorno a duas, exclusão/substituição do Pod, nova versão e rollback. A demonstração prática deve explicar cada resultado e mostrar a aplicação respondendo HTTP.
 
+O comando abaixo executa a sequência inteira no contexto exclusivo da atividade e registra data, comando e saída em arquivos de texto. Requer Node.js também no computador. Ele aguarda o número exato de Pods prontos, verifica o desaparecimento do Pod excluído, a versão `1.1.0` e o retorno da rota `/versao` ao HTTP 404 após o rollback:
+
+```bash
+bash scripts/kubernetes.sh demo
+```
+
+O [registro de execução e as evidências](EVIDENCIAS-KUBERNETES.md) relacionam cada requisito ao resultado obtido. Durante a apresentação, abra o terminal com `kubectl get pods -w` para acompanhar as alterações e utilize o navegador para mostrar `/horario` e `/versao` durante a atualização.
+
 Para consultar o ambiente:
 
 ```bash

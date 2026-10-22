@@ -1,0 +1,119 @@
+Preparando a versão inicial 1.0.0 com duas réplicas...
+namespace/api-data-hora unchanged
+service/api-data-hora unchanged
+deployment.apps/api-data-hora unchanged
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:26-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods\,service -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-6x282   1/1     Running   0          16h   10.244.0.6   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-zm9cn   1/1     Running   0          16h   10.244.0.5   api-data-hora-control-plane   <none>           <none>
+
+NAME                    TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/api-data-hora   NodePort   10.96.24.16   <none>        80:30080/TCP   16h   app=api-data-hora
+
+2026-10-22T09:33:26-03:00
+$ curl --fail --silent --show-error http://localhost:13000/horario 
+{"local":"Recife - PE","horario":"quinta-feira, 22 de outubro de 2026 às 09:33:27","referenciaUtc":"2026-10-22T12:33:27.003Z","fuso":"America/Recife"}
+deployment.apps/api-data-hora scaled
+Waiting for deployment spec update to be observed...
+Waiting for deployment "api-data-hora" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "api-data-hora" rollout to finish: 3 of 4 updated replicas are available...
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:30-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   4/4     4            4           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-2xh96   1/1     Running   0          3s    10.244.0.8   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-6x282   1/1     Running   0          16h   10.244.0.6   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-k64pt   1/1     Running   0          3s    10.244.0.7   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-zm9cn   1/1     Running   0          16h   10.244.0.5   api-data-hora-control-plane   <none>           <none>
+
+deployment.apps/api-data-hora scaled
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:33-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-6x282   1/1     Running   0          16h   10.244.0.6   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-zm9cn   1/1     Running   0          16h   10.244.0.5   api-data-hora-control-plane   <none>           <none>
+
+2026-10-22T09:33:33-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora delete pod api-data-hora-8455569ccd-6x282 --wait=true 
+pod "api-data-hora-8455569ccd-6x282" deleted from api-data-hora namespace
+
+pod/api-data-hora-8455569ccd-cb6bc condition met
+pod/api-data-hora-8455569ccd-zm9cn condition met
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:36-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-cb6bc   1/1     Running   0          3s    10.244.0.9   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-zm9cn   1/1     Running   0          16h   10.244.0.5   api-data-hora-control-plane   <none>           <none>
+
+deployment.apps/api-data-hora image updated
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:51-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.1.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-6b7566cc8c-jl4fx   1/1     Running   0          4s    10.244.0.11   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-6b7566cc8c-xnp8z   1/1     Running   0          15s   10.244.0.10   api-data-hora-control-plane   <none>           <none>
+
+2026-10-22T09:33:51-03:00
+$ curl --fail --silent --show-error http://localhost:13000/versao 
+{"versao":"1.1.0","instancia":"api-data-hora-6b7566cc8c-jl4fx"}
+Warning: resource deployments/api-data-hora was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/api-data-hora rolled back
+Waiting for deployment "api-data-hora" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api-data-hora" rollout to finish: 1 old replicas are pending termination...
+deployment "api-data-hora" successfully rolled out
+2026-10-22T09:33:58-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-m4z2z   1/1     Running   0          4s    10.244.0.13   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-wbwc4   1/1     Running   0          7s    10.244.0.12   api-data-hora-control-plane   <none>           <none>
+
+2026-10-22T09:33:58-03:00
+$ curl --fail --silent --show-error http://localhost:13000/horario 
+{"local":"Recife - PE","horario":"quinta-feira, 22 de outubro de 2026 às 09:33:58","referenciaUtc":"2026-10-22T12:33:58.584Z","fuso":"America/Recife"}
+2026-10-22T09:33:58-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora rollout history deployment/api-data-hora 
+deployment.apps/api-data-hora 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+
+Demonstração concluída. Versão final: 1.0.0, com duas réplicas.
+Evidências reais gravadas em docs/evidencias/.
