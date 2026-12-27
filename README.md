@@ -20,13 +20,19 @@ npm start
 
 Depois, acesse `http://localhost:3000/horario`.
 
+Se a porta 3000 já estiver em uso, a API avisa e fecha. Escolha outra com a variável `PORT`:
+
+```bash
+PORT=3001 npm start
+```
+
 ## Testes
 
 ```bash
 npm test
 ```
 
-Os testes verificam a apresentação da API, a consulta do horário e o tratamento de rotas inexistentes.
+Os testes verificam a apresentação da API, a consulta do horário, o tratamento de rotas inexistentes e o aviso de porta ocupada ou inválida.
 
 ## Executar com Docker
 
