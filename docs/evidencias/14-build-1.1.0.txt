@@ -1,0 +1,67 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  208.9kB
+Step 1/10 : FROM node:24-alpine
+24-alpine: Pulling from library/node
+28186c8c3a47: Pulling fs layer
+ffd4ace32a62: Pulling fs layer
+1d93122a5ea1: Pulling fs layer
+8d51acf40c04: Download complete
+04d3da952fcb: Download complete
+28186c8c3a47: Download complete
+ffd4ace32a62: Download complete
+1d93122a5ea1: Download complete
+1d93122a5ea1: Pull complete
+ffd4ace32a62: Pull complete
+28186c8c3a47: Pull complete
+Digest: sha256:6a1c190e17215d844926b0677f4bf87273ff7d5e54db06d3b5b5863ab0b09a3d
+Status: Downloaded newer image for node:24-alpine
+ ---> 6a1c190e1721
+Step 2/10 : WORKDIR /app
+ ---> Running in 35c17021a5b7
+ ---> Removed intermediate container 35c17021a5b7
+ ---> 425acb066021
+Step 3/10 : COPY --chown=node:node package*.json ./
+ ---> 869486bb431c
+Step 4/10 : RUN npm ci --omit=dev
+ ---> Running in 1c304be6ffe8
+
+added 68 packages, and audited 69 packages in 7s
+
+28 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[91mnpm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.0
+npm notice To update run: npm install -g npm@12.2.0
+npm notice
+[0m ---> Removed intermediate container 1c304be6ffe8
+ ---> 5fda9a731eae
+Step 5/10 : COPY --chown=node:node src ./src
+ ---> 65634286335a
+Step 6/10 : ENV NODE_ENV=production
+ ---> Running in 3a268e1c7993
+ ---> Removed intermediate container 3a268e1c7993
+ ---> 2646d33a2660
+Step 7/10 : EXPOSE 3000
+ ---> Running in a36d85396a6b
+ ---> Removed intermediate container a36d85396a6b
+ ---> c18350898588
+Step 8/10 : USER node
+ ---> Running in 0c6482a5b1ca
+ ---> Removed intermediate container 0c6482a5b1ca
+ ---> 50d6655b5545
+Step 9/10 : HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3   CMD node -e "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+ ---> Running in 84a18665c887
+ ---> Removed intermediate container 84a18665c887
+ ---> f6a7d5256ea1
+Step 10/10 : CMD ["node", "src/server.js"]
+ ---> Running in c509d4ba74ef
+ ---> Removed intermediate container c509d4ba74ef
+ ---> 3b447ce84e2c
+Successfully built 3b447ce84e2c
+Successfully tagged ghcr.io/erickgustavo2025/apidatahora:1.1.0

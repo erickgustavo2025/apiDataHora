@@ -1,0 +1,12 @@
+2026-10-22T09:33:26-03:00
+$ kubectl --context kind-api-data-hora -n api-data-hora get deployment\,pods\,service -o wide 
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                       SELECTOR
+deployment.apps/api-data-hora   2/2     2            2           16h   api          ghcr.io/erickgustavo2025/apidatahora:1.0.0   app=api-data-hora
+
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE                          NOMINATED NODE   READINESS GATES
+pod/api-data-hora-8455569ccd-6x282   1/1     Running   0          16h   10.244.0.6   api-data-hora-control-plane   <none>           <none>
+pod/api-data-hora-8455569ccd-zm9cn   1/1     Running   0          16h   10.244.0.5   api-data-hora-control-plane   <none>           <none>
+
+NAME                    TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/api-data-hora   NodePort   10.96.24.16   <none>        80:30080/TCP   16h   app=api-data-hora
+

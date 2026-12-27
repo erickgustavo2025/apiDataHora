@@ -20,7 +20,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Instalar dependências
@@ -28,6 +28,15 @@ jobs:
 
       - name: Executar testes
         run: npm test
+
+      - name: Auditar dependências
+        run: npm audit --audit-level=high
+
+      - name: Conferir versão da tag e do pacote
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
 
       - name: Gerar nome da imagem em letras minúsculas
         id: image

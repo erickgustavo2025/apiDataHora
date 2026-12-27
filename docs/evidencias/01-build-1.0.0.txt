@@ -1,0 +1,33 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  210.4kB
+Step 1/9 : FROM node:20-alpine
+ ---> fb4cd12c85ee
+Step 2/9 : WORKDIR /app
+ ---> Using cache
+ ---> 1be5bf9e2685
+Step 3/9 : COPY --chown=node:node package*.json ./
+ ---> Using cache
+ ---> c391cf64bc06
+Step 4/9 : RUN npm ci --omit=dev
+ ---> Using cache
+ ---> 38b92cdc975f
+Step 5/9 : COPY --chown=node:node src ./src
+ ---> Using cache
+ ---> f3bda4b0cbc1
+Step 6/9 : ENV NODE_ENV=production
+ ---> Using cache
+ ---> 5dcb3b885d55
+Step 7/9 : EXPOSE 3000
+ ---> Using cache
+ ---> de0bce9ff8ff
+Step 8/9 : USER node
+ ---> Using cache
+ ---> 4f5c189e50d1
+Step 9/9 : CMD ["npm", "start"]
+ ---> Using cache
+ ---> 524e8a9a35ca
+Successfully built 524e8a9a35ca
+Successfully tagged apidatahora-atividade:1.0.0

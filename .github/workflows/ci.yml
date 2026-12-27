@@ -1,0 +1,63 @@
+name: Testes e Kubernetes
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v6
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar e testar
+        run: |
+          npm ci
+          npm test -- --ci
+          npm audit --audit-level=high
+      - name: Construir imagem
+        run: docker build -t api-data-hora:ci .
+      - name: Instalar kind verificado
+        run: |
+          curl -fsSLo kind https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64
+          curl -fsSLo kind.sha256sum https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64.sha256sum
+          sed 's/kind-linux-amd64/kind/' kind.sha256sum | sha256sum --check
+          chmod +x kind
+          sudo mv kind /usr/local/bin/kind
+          curl -fsSLo kubectl https://dl.k8s.io/release/v1.37.1/bin/linux/amd64/kubectl
+          curl -fsSLo kubectl.sha256 https://dl.k8s.io/release/v1.37.1/bin/linux/amd64/kubectl.sha256
+          printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum --check
+          chmod +x kubectl
+          sudo mv kubectl /usr/local/bin/kubectl
+      - name: Criar cluster e carregar imagem de teste
+        run: |
+          kind create cluster --name api-data-hora --config infra/kind.yaml --wait 180s
+          kind load docker-image api-data-hora:ci --name api-data-hora
+      - name: Validar Deployment Service e HTTP
+        run: |
+          kubectl --context kind-api-data-hora apply -f k8s/namespace.yaml
+          kubectl set image --local -f k8s/deployment.yaml api=api-data-hora:ci -o yaml | kubectl --context kind-api-data-hora apply -f -
+          kubectl --context kind-api-data-hora apply -f k8s/service.yaml
+          kubectl --context kind-api-data-hora -n api-data-hora rollout status deployment/api-data-hora --timeout=180s
+          test "$(kubectl --context kind-api-data-hora -n api-data-hora get deployment api-data-hora -o jsonpath='{.status.readyReplicas}')" = 2
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused http://localhost:13000/health
+          curl --fail http://localhost:13000/horario
+          curl --fail http://localhost:13000/versao
+      - name: Diagnóstico em caso de falha
+        if: failure()
+        run: |
+          kubectl --context kind-api-data-hora -n api-data-hora get pods,events -o wide
+          kubectl --context kind-api-data-hora -n api-data-hora describe deployment/api-data-hora
+          kubectl --context kind-api-data-hora -n api-data-hora logs -l app=api-data-hora --all-containers --tail=100
+      - name: Remover cluster de teste
+        if: always()
+        run: kind delete cluster --name api-data-hora
